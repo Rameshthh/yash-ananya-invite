@@ -28,7 +28,7 @@ const INVITE = {
   },
 
   // Plays from YouTube. start = seconds into the song (62 = 1:02).
-  song: { title: "Our song", youtube: "M-dsSdYJ-cw", start: 62 },
+  song: { youtube: "M-dsSdYJ-cw", start: 62 },
 
   // ics = file in assets/cal. start/end are Delhi time, YYYYMMDDTHHMMSS.
   events: [

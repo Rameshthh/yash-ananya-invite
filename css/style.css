@@ -70,14 +70,12 @@ section.date{background:var(--blush);padding-bottom:96px}
 .count span{font-style:italic;font-weight:500}
 
 /* ---------- the song ---------- */
-.song{--edge:var(--cream);padding-block:76px 92px}
-.song[hidden]{display:none}
-.player{width:min(100%,480px);aspect-ratio:16/10;min-height:200px;margin:26px auto 0;padding:9px;border:2px solid var(--gold);background:#fffaf4}
+.player{width:min(100%,300px);height:200px;margin:56px auto 0}
 .player iframe{display:block;width:100%;height:100%;border:0}
 
 /* ---------- celebrations ---------- */
 .event{--bg:#fde6c0;--ink:#74300a;--line:#c0762e;padding:86px 22px 104px}
-.event::before,.families::before,.closing::before,section.date::before,.song::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 14px 14px,var(--edge,var(--bg)) 13.5px,transparent 14px) 50% 0/28px 14px repeat-x}
+.event::before,.families::before,.closing::before,section.date::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 14px 14px,var(--edge,var(--bg)) 13.5px,transparent 14px) 50% 0/28px 14px repeat-x}
 section.date{--edge:var(--blush)}
 .event.cocktail{--bg:#35102b;--ink:#fde5da;--line:#e3b463}
 .event.mehandi{--bg:#e4ebc6;--ink:#2d4717;--line:#8a9f4c}

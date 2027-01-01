@@ -49,7 +49,7 @@
       <a class="btn main" href="tel:+91${n}" aria-label="Call ${n}">Call</a>${link(wa(n), "WhatsApp")}</div>`).join("<br>")}</div>`;
   $("#closing").innerHTML = `<div class="lines">${C.closing.map(l => `<p class="it">${l}</p>`).join("")}</div>
     <p class="name">${C.groom}</p><p class="with">with</p><p class="name">${C.bride}</p>${logo}
-    <button class="btn main" id="share" type="button">Share the invitation</button>`;
+    <button class="btn main" id="share" type="button">Share the invitation</button><div id="song-box" hidden></div>`;
 
   $("#share").onclick = async ev => {
     const url = location.href.split(/[?#]/)[0], b = ev.currentTarget;
@@ -70,7 +70,7 @@
   const startSong = () => { if (ready) yt.playVideo(); };
   const noSong = () => { ready = false; playing = false; box2.hidden = true; if (opened) startTune(); };
   window.onYouTubeIframeAPIReady = () => {
-    box2.innerHTML = `<h2>${esc(G.title)}</h2><div class="player"><div id="yt"></div></div>`; box2.hidden = false;
+    box2.innerHTML = `<div class="player"><div id="yt"></div></div>`; box2.hidden = false;
     yt = new YT.Player("yt", { videoId: G.youtube, width: "100%", height: "100%",
       playerVars: { start: G.start, playsinline: 1, rel: 0 },
       events: {
