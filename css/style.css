@@ -1,0 +1,131 @@
+@font-face{font-family:"Great Vibes";src:url(../assets/fonts/great-vibes-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;font-weight:500;src:url(../assets/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;font-weight:600;src:url(../assets/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Cormorant;font-weight:500;font-style:italic;src:url(../assets/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Tiro;src:url(../assets/fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2");font-display:swap}
+
+/* colours come from the logo: cream paper, wine satin, blush petals, gold ring */
+:root{--cream:#fef4eb;--wine:#6e1423;--blush:#f3cfca;--rose:#b94a63;--gold:#a8742a}
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:only light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--wine);font:600 19px/1.5 Cormorant,Georgia,serif;text-align:center;overflow-x:clip;font-variant-numeric:lining-nums}
+body.locked{overflow:hidden;height:100dvh}
+p,h2,h3{margin:0;font-weight:inherit}
+h2,.name,.door-title,.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1}
+h2{font-size:clamp(50px,14vw,78px);text-wrap:balance}
+em,.it{font-style:italic;font-weight:500}
+section{position:relative;padding:84px 22px;background:var(--bg,var(--cream));color:var(--ink,var(--wine))}
+:focus-visible{outline:3px solid var(--rose);outline-offset:4px}
+
+/* ---------- the door ---------- */
+#door-screen{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;overflow:hidden;
+  background:radial-gradient(circle at 50% 46%,#fffaf4 0,var(--cream) 42%,#f8dcd3 100%);transition:opacity .9s 1.15s,visibility 0s 2.1s}
+.door-title{font-size:clamp(46px,7.4vh,68px)}
+.door-names{font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;line-height:1.1;margin-top:26px}
+.dear{font-size:21px;font-style:italic;font-weight:500;margin-bottom:-14px;padding:0 20px}
+.door-hint{font-style:italic;font-weight:500;font-size:20px;margin-top:-8px}
+.door-stage{--w:min(70vw,35vh,340px);position:relative;width:var(--w);height:calc(var(--w)*1.58);margin-top:calc(var(--w)*.24);transition:transform 1.7s .35s cubic-bezier(.6,0,.3,1)}
+.door{position:absolute;inset:0;padding:0;border:0;cursor:pointer;border-radius:999px 999px 6px 6px;perspective:1100px;background:linear-gradient(100deg,#b27f33,#f3d695 32%,#c4903f 60%,#94641f);box-shadow:0 22px 50px -14px #6e142366}
+.beyond{position:absolute;inset:11px 11px 8px;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 60%,#fffdf5,#ffe9b9 60%,#f4c67a)}
+.leaf{position:absolute;top:11px;bottom:8px;width:calc(50% - 11px);background:linear-gradient(90deg,#e5b0aa,#efc4bd 50%,#dfa59f);transition:transform 1.5s cubic-bezier(.5,0,.25,1);backface-visibility:hidden}
+.leaf.l{left:11px;border-top-left-radius:100% calc(var(--w)*.5 - 11px);transform-origin:left;box-shadow:inset -2px 0 0 #a5656a}
+.leaf.r{right:11px;border-top-right-radius:100% calc(var(--w)*.5 - 11px);transform-origin:right}
+.leaf i{position:absolute;left:17%;right:17%;border:2px solid #b9853a;box-shadow:inset 0 0 0 4px #e9bab3,inset 0 0 0 5px #c99a55}
+.leaf i:nth-child(1){top:33%;height:31%;border-radius:99px 99px 0 0}
+.leaf i:nth-child(2){top:69%;height:24%}
+.leaf b{position:absolute;top:60%;width:22px;height:22px;border-radius:50%;border:4px solid #b27f33;box-shadow:0 2px 3px #6e142355,inset 0 1px 1px #6e142344}
+.leaf.l b{right:5px}.leaf.r b{left:5px}
+.door-bow,.door-bouquet{position:absolute;pointer-events:none;left:50%;transform:translateX(-50%)}
+.door-bow{width:94%;top:-17%}
+.door-bouquet{width:112%;bottom:-11%}
+.door:hover .leaf.l{transform:rotateY(-9deg)}.door:hover .leaf.r{transform:rotateY(9deg)}
+.open .leaf.l,.open .door:hover .leaf.l{transform:rotateY(-112deg)}.open .leaf.r,.open .door:hover .leaf.r{transform:rotateY(112deg)}
+#door-screen.open{opacity:0;visibility:hidden;pointer-events:none}
+#door-screen.open .door-stage{transform:scale(2.3)}
+
+/* ---------- the invitation ---------- */
+.invite{padding-top:34px;background:radial-gradient(circle at 50% 260px,#fffaf5,var(--cream) 420px)}
+.invite>p{text-wrap:balance}
+.invite>*{max-width:600px;margin-inline:auto}
+.logo{display:block;width:min(88vw,440px);height:auto;margin:0 auto}
+.deva{font-family:Tiro,"Noto Serif Devanagari",serif;font-weight:400;line-height:1.75}
+.deva.top{font-size:23px;margin:30px auto 12px}
+.deva.shlok{font-size:18px;margin-bottom:38px}
+.elders{font-size:23px;line-height:1.3;margin-bottom:26px}
+.hosts{font-size:27px;line-height:1.25;margin-bottom:4px}
+.name{font-size:clamp(78px,24vw,124px);margin-block:26px .2em;line-height:1}
+.with{font-family:"Great Vibes",cursive;font-size:36px;font-weight:400;color:var(--gold);margin-top:18px;line-height:1}
+.invite .with+.name{margin-top:6px}
+
+/* ---------- scratch card ---------- */
+section.date{background:var(--blush);padding-bottom:96px}
+.scratch{position:relative;width:min(320px,100%);aspect-ratio:1.55;margin:28px auto 0;background:#fffaf4;box-shadow:0 18px 34px -16px #6e142388;display:grid;place-content:center}
+.scratch .d{font-size:82px;line-height:.9}
+.scratch .m{font-size:25px;line-height:1.2}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;transition:opacity .8s}
+.scratch.done canvas{opacity:0;pointer-events:none}
+.count{display:flex;justify-content:center;gap:clamp(16px,6vw,34px);margin-top:34px;opacity:.0;transition:opacity 1s .3s}
+.count.on{opacity:1}
+.count b{display:block;font-size:42px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.count span{font-style:italic;font-weight:500}
+
+/* ---------- celebrations ---------- */
+.event{--bg:#fde6c0;--ink:#74300a;--line:#c0762e;padding:86px 22px 104px}
+.event::before,.families::before,.closing::before,section.date::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 14px 14px,var(--edge,var(--bg)) 13.5px,transparent 14px) 50% 0/28px 14px repeat-x}
+section.date{--edge:var(--blush)}
+.event.cocktail{--bg:#35102b;--ink:#fde5da;--line:#e3b463}
+.event.mehandi{--bg:#e4ebc6;--ink:#2d4717;--line:#8a9f4c}
+.event.wedding{--bg:#6e1423;--ink:#fdeae0;--line:#e9bd74}
+.in{max-width:1040px;margin:auto}
+.scene svg{display:block;width:min(100%,400px);margin:26px auto 30px;height:auto}
+.text{max-width:520px;margin:0 auto}
+.text>p+p{margin-top:12px}
+.part{margin:38px auto 0;max-width:460px}
+.part h3{font-size:27px;line-height:1.2;margin-bottom:12px}
+.when{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.when span{border-block:1px solid var(--line);padding:5px 0 6px;font-size:18px;line-height:1.25}
+.when div{line-height:1}
+.when b{display:block;font-size:66px;line-height:.86;font-weight:600;font-variant-numeric:lining-nums}
+.venue{font-size:29px;line-height:1.2;margin-top:20px}
+.after{margin-top:6px;font-style:italic;font-weight:500}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.btn{font:600 18px/1.2 Cormorant,Georgia,serif;color:inherit;background:none;border:1.5px solid var(--line,var(--wine));border-radius:99px;padding:11px 18px 12px;min-height:44px;text-decoration:none;cursor:pointer}
+.btn.main{background:var(--ink,var(--wine));color:var(--bg,var(--cream));border-color:var(--ink,var(--wine))}
+.programme{list-style:none;margin:36px auto 0;padding:0;max-width:400px;text-align:left}
+.programme li{display:grid;grid-template-columns:68px 1fr;gap:14px;padding:12px 0;border-top:1px solid #e9bd7466;font-size:22px;line-height:1.25}
+.programme li span{color:var(--line);font-variant-numeric:lining-nums}
+.programme small{display:block;font-size:18px;font-style:italic;font-weight:500}
+@media(min-width:900px){
+  .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;align-items:center}
+  .in h2{grid-column:1/-1}.scene svg{width:100%;max-width:470px;margin:0 auto}
+  .event:nth-child(even) .scene{order:2}.event:nth-child(even) .body{order:1}
+}
+
+/* ---------- families, closing ---------- */
+.families{--bg:var(--blush);--ink:var(--wine);--line:var(--wine)}
+.families h2{font-size:clamp(40px,11vw,60px);margin-bottom:22px}
+.fam{font-size:30px;line-height:1.35}
+.firms{margin-top:18px;font-size:21px}
+.rsvp{margin-top:60px}
+.phone{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:14px}
+.phone strong{font-size:28px;font-weight:600;font-variant-numeric:lining-nums;flex-basis:100%;line-height:1.1}
+.closing{--bg:var(--cream);--ink:var(--wine);--line:var(--wine);padding-bottom:120px}
+.closing .lines{font-size:25px;line-height:1.35;margin-bottom:24px}
+.closing .name{font-size:clamp(60px,18vw,92px);margin:0}
+.closing .with{margin:4px 0 8px}
+.closing .logo{margin:30px auto 26px}
+
+/* ---------- extras ---------- */
+#petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.music{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:#fff8f0;display:flex;align-items:center;justify-content:center;gap:3px;cursor:pointer;padding:0}
+.music[hidden]{display:none}
+.music i{width:3px;height:16px;background:var(--wine);border-radius:2px;transform:scaleY(.3)}
+.music.on i{animation:eq 1s infinite alternate ease-in-out}.music i:nth-child(2){animation-delay:-.4s!important}.music i:nth-child(3){animation-delay:-.75s!important}.music i:nth-child(4){animation-delay:-.2s!important}
+@keyframes eq{to{transform:scaleY(1)}}
+.sway{animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
+.jhoola{transform-origin:180px 84px;animation:jh 4.5s ease-in-out infinite alternate}@keyframes jh{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.flame{animation:fl .9s ease-in-out infinite alternate}@keyframes fl{from{transform:scale(1,.9) skewX(-3deg)}to{transform:scale(.92,1.1) skewX(4deg)}}
+.tw{animation:tw 2.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}
+.clink-l,.clink-r{animation:cl 3.4s ease-in-out infinite}.clink-r{--s:-1}@keyframes cl{0%,60%,100%{transform:none}30%{transform:translateX(calc(var(--s,1)*-7px))}}
+.scene.off *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
