@@ -42,7 +42,7 @@ const INVITE = {
         { name: "Samapti, Shri Akhand Path", weekday: "Thursday", day: "7", month: "January", time: "9 am",
           venue: "At our residence", area: "A1/183, Paschim Vihar, New Delhi",
           map: "A1/183 Paschim Vihar New Delhi", ics: "samapti", start: "20270107T090000", end: "20270107T100000" },
-        { name: "Shabd Kirtan & Ardaas", weekday: "Thursday", day: "7", month: "January", time: "7:30 to 8:30 pm",
+        { name: "Shabad Kirtan & Ardaas", weekday: "Thursday", day: "7", month: "January", time: "7:30 to 8:30 pm",
           venue: "Green Lounge", area: "Mayapuri, New Delhi", after: "Followed by Guru ka Langar",
           map: "Green Lounge Banquets, C-97 Mayapuri Road, Mayapuri Phase II, Delhi 110064", ics: "kirtan",
           start: "20270107T193000", end: "20270107T213000" },
