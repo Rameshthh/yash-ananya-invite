@@ -69,15 +69,22 @@ section.date{background:var(--blush);padding-bottom:96px}
 .count b{display:block;font-size:42px;line-height:1;font-variant-numeric:lining-nums tabular-nums}
 .count span{font-style:italic;font-weight:500}
 
+/* ---------- the song ---------- */
+.song{--edge:var(--cream);padding-block:76px 92px}
+.song[hidden]{display:none}
+.player{width:min(100%,480px);aspect-ratio:16/10;min-height:200px;margin:26px auto 0;padding:9px;border:2px solid var(--gold);background:#fffaf4}
+.player iframe{display:block;width:100%;height:100%;border:0}
+
 /* ---------- celebrations ---------- */
 .event{--bg:#fde6c0;--ink:#74300a;--line:#c0762e;padding:86px 22px 104px}
-.event::before,.families::before,.closing::before,section.date::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 14px 14px,var(--edge,var(--bg)) 13.5px,transparent 14px) 50% 0/28px 14px repeat-x}
+.event::before,.families::before,.closing::before,section.date::before,.song::before{content:"";position:absolute;left:0;right:0;top:-13px;height:14px;background:radial-gradient(circle at 14px 14px,var(--edge,var(--bg)) 13.5px,transparent 14px) 50% 0/28px 14px repeat-x}
 section.date{--edge:var(--blush)}
 .event.cocktail{--bg:#35102b;--ink:#fde5da;--line:#e3b463}
 .event.mehandi{--bg:#e4ebc6;--ink:#2d4717;--line:#8a9f4c}
 .event.wedding{--bg:#6e1423;--ink:#fdeae0;--line:#e9bd74}
 .in{max-width:1040px;margin:auto}
-.scene svg{display:block;width:min(100%,400px);margin:26px auto 30px;height:auto}
+.art{width:min(100%,440px);margin:26px auto 32px;padding:9px;border:2px solid var(--line);outline:1px solid var(--line);outline-offset:4px}
+.art img{display:block;width:100%;height:auto;aspect-ratio:1199/1312;object-fit:cover;object-position:top}
 .text{max-width:520px;margin:0 auto}
 .text>p+p{margin-top:12px}
 .part{margin:38px auto 0;max-width:460px}
@@ -97,8 +104,8 @@ section.date{--edge:var(--blush)}
 .programme small{display:block;font-size:18px;font-style:italic;font-weight:500}
 @media(min-width:900px){
   .in{display:grid;grid-template-columns:1fr 1fr;gap:20px 70px;align-items:center}
-  .in h2{grid-column:1/-1}.scene svg{width:100%;max-width:470px;margin:0 auto}
-  .event:nth-child(even) .scene{order:2}.event:nth-child(even) .body{order:1}
+  .in h2{grid-column:1/-1}.art{width:100%;max-width:480px;margin:6px auto}
+  .event:nth-child(even) .art{order:2}.event:nth-child(even) .body{order:1}
 }
 
 /* ---------- families, closing ---------- */
@@ -122,10 +129,4 @@ section.date{--edge:var(--blush)}
 .music i{width:3px;height:16px;background:var(--wine);border-radius:2px;transform:scaleY(.3)}
 .music.on i{animation:eq 1s infinite alternate ease-in-out}.music i:nth-child(2){animation-delay:-.4s!important}.music i:nth-child(3){animation-delay:-.75s!important}.music i:nth-child(4){animation-delay:-.2s!important}
 @keyframes eq{to{transform:scaleY(1)}}
-.sway{animation:sway 5s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-1.3deg)}to{transform:rotate(1.3deg)}}
-.jhoola{transform-origin:180px 84px;animation:jh 4.5s ease-in-out infinite alternate}@keyframes jh{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
-.flame{animation:fl .9s ease-in-out infinite alternate}@keyframes fl{from{transform:scale(1,.9) skewX(-3deg)}to{transform:scale(.92,1.1) skewX(4deg)}}
-.tw{animation:tw 2.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.35}to{opacity:1}}
-.clink-l,.clink-r{animation:cl 3.4s ease-in-out infinite}.clink-r{--s:-1}@keyframes cl{0%,60%,100%{transform:none}30%{transform:translateX(calc(var(--s,1)*-7px))}}
-.scene.off *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

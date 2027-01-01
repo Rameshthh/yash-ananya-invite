@@ -27,10 +27,13 @@ const INVITE = {
     today: "Today is the day!", married: "Just married",
   },
 
+  // Plays from YouTube. start = seconds into the song (62 = 1:02).
+  song: { title: "Our song", youtube: "M-dsSdYJ-cw", start: 62 },
+
   // ics = file in assets/cal. start/end are Delhi time, YYYYMMDDTHHMMSS.
   events: [
     {
-      id: "blessings", scene: "blessings", title: "Akhand Path",
+      id: "blessings", scene: "blessings", art: "path", alt: "Yash and Ananya under a floral arch", title: "Akhand Path",
       text: ["To seek the blessings of the Almighty for the forthcoming wedding of Yash & Ananya, we cordially invite you."],
       parts: [
         { name: "Arambh, Shri Akhand Path", weekday: "Tuesday", day: "5", month: "January", time: "9 am",
@@ -46,7 +49,7 @@ const INVITE = {
       ],
     },
     {
-      id: "sagan", scene: "cocktail", title: "Sagan & Cocktail",
+      id: "sagan", scene: "cocktail", art: "cocktail", alt: "Yash and Ananya dressed for the cocktail party", title: "Sagan & Cocktail",
       text: ["Monica & Rajan cordially invite you to an evening of love, laughter and celebration!",
              "Join us as we celebrate the happy couple with the traditional Sagan ceremony, followed by cocktails, music, merriment and a delightful dinner. Let the festivities begin!"],
       parts: [
@@ -56,7 +59,7 @@ const INVITE = {
       ],
     },
     {
-      id: "mehandi", scene: "mehandi", title: "Mehandi Shagna Di",
+      id: "mehandi", scene: "mehandi", art: "mehndi", alt: "Yash and Ananya among marigolds at the mehndi", title: "Mehandi Shagna Di",
       text: ["Niharika & Raghav invite you to a sundowner celebration of colours, music and all things festive!",
              "Join us for an afternoon of beautiful traditions, intricate henna, joyful laughter and endless dancing as we paint the occasion with love and begin the wedding festivities in true celebratory spirit. 💚"],
       parts: [
@@ -66,7 +69,7 @@ const INVITE = {
       ],
     },
     {
-      id: "wedding", scene: "wedding", title: "The Wedding",
+      id: "wedding", scene: "wedding", art: "wedding", alt: "Yash and Ananya on their wedding day", title: "The Wedding",
       text: [],
       parts: [
         { weekday: "Saturday", day: "23", month: "January", time: "2 pm onwards",

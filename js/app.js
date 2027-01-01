@@ -31,9 +31,8 @@
   const gcal = (e, p) => "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Asia/Kolkata&text=" +
     encodeURIComponent(`${p.name || e.title}: ${C.groom} & ${C.bride}`) + `&dates=${p.start}/${p.end}&location=` + encodeURIComponent(p.map);
   const link = (href, t, cls = "") => `<a class="btn ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(t)}</a>`;
-  document.body.insertAdjacentHTML("afterbegin", SCENES.DEFS);
   $("#events").innerHTML = C.events.map(e => `<section class="event ${e.scene}" id="${e.id}"><div class="in">
-    <h2>${esc(e.title)}</h2><div class="scene off">${SCENES[e.scene]()}</div><div class="body">
+    <h2>${esc(e.title)}</h2><div class="art"><img src="assets/${e.art}.webp" alt="${esc(e.alt)}" width="1199" height="1312" loading="lazy"></div><div class="body">
     <div class="text">${e.text.map(t => `<p>${esc(t)}</p>`).join("")}</div>
     ${e.parts.map(p => `<div class="part">${p.name ? `<h3>${esc(p.name)}</h3>` : ""}
       <div class="when"><span>${p.weekday}</span><div>${p.month}<b>${p.day}</b></div><span>${p.time}</span></div>
@@ -59,17 +58,41 @@
     try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; } catch { b.textContent = url; }
   };
 
-  // illustrations only move while they are on screen
-  const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)));
-  document.querySelectorAll(".scene").forEach(s => seen.observe(s));
-
   // ---------- music ----------
-  const song = $("#song"), mb = $("#music"); song.volume = .6;
-  const sync = () => { mb.classList.toggle("on", !song.paused); mb.setAttribute("aria-label", song.paused ? "Play music" : "Pause music"); };
-  song.onplay = song.onpause = sync;
-  mb.onclick = () => song.paused ? song.play().catch(() => {}) : song.pause();
-  let resume = false;
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { resume = !song.paused; song.pause(); } else if (resume) song.play().catch(() => {}); });
+  // The song plays from YouTube's own player, from the chosen second.
+  // If YouTube can't play here, the soft tune in assets/music.mp3 plays instead.
+  const tune = $("#song"), mb = $("#music"), box2 = $("#song-box"), G = C.song;
+  let yt = null, ready = false, playing = false, opened = false, useTune = false, timer = 0, resume = false;
+  const sync = () => { const on = playing || (!tune.paused && !tune.muted); mb.classList.toggle("on", on); mb.setAttribute("aria-label", on ? "Pause music" : "Play music"); };
+  tune.onplay = tune.onpause = tune.onvolumechange = sync;
+  const startTune = () => { if (playing) return; useTune = true; tune.muted = false; tune.play().catch(() => {}); };
+  const stopTune = () => { useTune = false; tune.pause(); };
+  const startSong = () => { if (ready) yt.playVideo(); };
+  const noSong = () => { ready = false; playing = false; box2.hidden = true; if (opened) startTune(); };
+  window.onYouTubeIframeAPIReady = () => {
+    box2.innerHTML = `<h2>${esc(G.title)}</h2><div class="player"><div id="yt"></div></div>`; box2.hidden = false;
+    yt = new YT.Player("yt", { videoId: G.youtube, width: "100%", height: "100%",
+      playerVars: { start: G.start, playsinline: 1, rel: 0 },
+      events: {
+        onReady: () => { ready = true; if (opened && !useTune) startSong(); },
+        onError: noSong,
+        onStateChange: e => {
+          playing = e.data === YT.PlayerState.PLAYING;
+          if (playing) { clearTimeout(timer); stopTune(); }
+          if (e.data === YT.PlayerState.ENDED) { yt.seekTo(G.start, true); yt.playVideo(); }
+          sync(); } } }); };
+  const api = document.createElement("script"); api.src = "https://www.youtube.com/iframe_api"; document.head.append(api);
+  const startMusic = () => { opened = true; mb.hidden = false;
+    tune.muted = true; tune.play().catch(() => {}); // unlocked by this tap, silent unless needed
+    startSong(); timer = setTimeout(startTune, 6000); };
+  mb.onclick = () => { clearTimeout(timer);
+    if (playing) yt.pauseVideo();
+    else if (useTune && !tune.paused) tune.pause();
+    else if (ready) { stopTune(); startSong(); }
+    else startTune(); };
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { resume = playing ? "song" : useTune && !tune.paused ? "tune" : ""; if (playing) yt.pauseVideo(); tune.pause(); }
+    else if (resume === "song") startSong(); else if (resume === "tune") startTune(); });
 
   // ---------- petals ----------
   const cv = $("#petals"), cx = cv.getContext("2d"); let ps = [], raf = 0;
@@ -84,7 +107,7 @@
   // ---------- door ----------
   $("#door").onclick = () => { if ($("#door-screen").classList.contains("open")) return;
     $("#door-screen").classList.add("open"); document.body.classList.remove("locked"); $("#main").inert = false; $("#door").tabIndex = -1;
-    mb.hidden = false; song.play().catch(sync); setTimeout(() => shower(30), 900); };
+    startMusic(); setTimeout(() => shower(30), 900); };
 
   // ---------- scratch card ----------
   const foil = $("#foil"), fx = foil.getContext("2d", { willReadFrequently: true }), card = $("#scratch"); let down = false, last = null, done = false, moves = 0;
