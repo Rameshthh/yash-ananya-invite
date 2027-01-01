@@ -49,7 +49,7 @@
       <a class="btn main" href="tel:+91${n}" aria-label="Call ${n}">Call</a>${link(wa(n), "WhatsApp")}</div>`).join("<br>")}</div>`;
   $("#closing").innerHTML = `<div class="lines">${C.closing.map(l => `<p class="it">${l}</p>`).join("")}</div>
     <p class="name">${C.groom}</p><p class="with">with</p><p class="name">${C.bride}</p>${logo}
-    <button class="btn main" id="share" type="button">Share the invitation</button><div id="song-box" hidden></div>`;
+    <button class="btn main" id="share" type="button">Share the invitation</button>`;
 
   $("#share").onclick = async ev => {
     const url = location.href.split(/[?#]/)[0], b = ev.currentTarget;
@@ -59,40 +59,12 @@
   };
 
   // ---------- music ----------
-  // The song plays from YouTube's own player, from the chosen second.
-  // If YouTube can't play here, the soft tune in assets/music.mp3 plays instead.
-  const tune = $("#song"), mb = $("#music"), box2 = $("#song-box"), G = C.song;
-  let yt = null, ready = false, playing = false, opened = false, useTune = false, timer = 0, resume = false;
-  const sync = () => { const on = playing || (!tune.paused && !tune.muted); mb.classList.toggle("on", on); mb.setAttribute("aria-label", on ? "Pause music" : "Play music"); };
-  tune.onplay = tune.onpause = tune.onvolumechange = sync;
-  const startTune = () => { if (playing) return; useTune = true; tune.muted = false; tune.play().catch(() => {}); };
-  const stopTune = () => { useTune = false; tune.pause(); };
-  const startSong = () => { if (ready) yt.playVideo(); };
-  const noSong = () => { ready = false; playing = false; box2.hidden = true; if (opened) startTune(); };
-  window.onYouTubeIframeAPIReady = () => {
-    box2.innerHTML = `<div class="player"><div id="yt"></div></div>`; box2.hidden = false;
-    yt = new YT.Player("yt", { videoId: G.youtube, width: "100%", height: "100%",
-      playerVars: { start: G.start, playsinline: 1, rel: 0 },
-      events: {
-        onReady: () => { ready = true; if (opened && !useTune) startSong(); },
-        onError: noSong,
-        onStateChange: e => {
-          playing = e.data === YT.PlayerState.PLAYING;
-          if (playing) { clearTimeout(timer); stopTune(); }
-          if (e.data === YT.PlayerState.ENDED) { yt.seekTo(G.start, true); yt.playVideo(); }
-          sync(); } } }); };
-  const api = document.createElement("script"); api.src = "https://www.youtube.com/iframe_api"; document.head.append(api);
-  const startMusic = () => { opened = true; mb.hidden = false;
-    tune.muted = true; tune.play().catch(() => {}); // unlocked by this tap, silent unless needed
-    startSong(); timer = setTimeout(startTune, 6000); };
-  mb.onclick = () => { clearTimeout(timer);
-    if (playing) yt.pauseVideo();
-    else if (useTune && !tune.paused) tune.pause();
-    else if (ready) { stopTune(); startSong(); }
-    else startTune(); };
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { resume = playing ? "song" : useTune && !tune.paused ? "tune" : ""; if (playing) yt.pauseVideo(); tune.pause(); }
-    else if (resume === "song") startSong(); else if (resume === "tune") startTune(); });
+  const song = $("#song"), mb = $("#music"); let resume = false; song.volume = .7;
+  const sync = () => { mb.classList.toggle("on", !song.paused); mb.setAttribute("aria-label", song.paused ? "Play music" : "Pause music"); };
+  song.onplay = song.onpause = sync;
+  const startMusic = () => { mb.hidden = false; song.play().catch(sync); };
+  mb.onclick = () => song.paused ? song.play().catch(() => {}) : song.pause();
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { resume = !song.paused; song.pause(); } else if (resume) song.play().catch(() => {}); });
 
   // ---------- petals ----------
   const cv = $("#petals"), cx = cv.getContext("2d"); let ps = [], raf = 0;

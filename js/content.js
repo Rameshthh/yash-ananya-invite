@@ -27,9 +27,6 @@ const INVITE = {
     today: "Today is the day!", married: "Just married",
   },
 
-  // Plays from YouTube. start = seconds into the song (62 = 1:02).
-  song: { youtube: "M-dsSdYJ-cw", start: 62 },
-
   // ics = file in assets/cal. start/end are Delhi time, YYYYMMDDTHHMMSS.
   events: [
     {
